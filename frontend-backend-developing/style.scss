@@ -1,0 +1,60 @@
+@use 'sass:color';
+
+$primary-color: #3498db;
+$text-color: #333333;
+$card-bg: #ffffff;
+$base-padding: 16px;
+
+@mixin button-style($bg-color, $btn-text-color) {
+    padding: 10px 20px;
+    background-color: $bg-color;
+    color: $btn-text-color;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease;
+
+    &:hover {
+        background-color: color.adjust($bg-color, $lightness: -10%);
+    }
+}
+
+.product-card {
+    background-color: $card-bg;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 300px;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    margin: 50px auto;
+
+    &__image {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    &__content {
+        padding: $base-padding;
+    }
+
+    &__title {
+        font-size: 18px;
+        color: $text-color;
+        margin-bottom: 10px;
+        
+    }
+
+    &__description {
+        font-size: 14px;
+        color: color.adjust($text-color, $lightness: 20%); 
+        margin-bottom: 20px;
+        line-height: 1.5;
+    }
+
+    &__btn {
+        @include button-style($primary-color, #ffffff);
+        width: 100%;
+    }
+}
